@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "media-agent"
+version = "0.1.0"
+description = "Home-lab movie assistant: TMDB discovery, MANSCAVE library check, license-checked yt-dlp downloads"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.21,<3",
+    "yt-dlp[default]>=2026.12.12",
+    "deno>=2.3",  # JavaScript runtime that yt-dlp needs for YouTube
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+media-agent = "media_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
